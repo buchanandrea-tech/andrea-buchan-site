@@ -1,0 +1,9 @@
+
+nav b a{min-height:0;font-weight:800}
+[data-page=home] .only-work,[data-page=work] .only-home{display:none}
+[data-page=home] :is(#work,#live,#games,#others){display:none}
+[data-page=work] :is(.nums,#ideas,#dream,#build,#pay,.me,#start){display:none}
+.whead{padding:40px 0 60px}.whead p{font-size:clamp(20px,2.2vw,25px);line-height:1.35;font-weight:500;margin:22px 0 28px;max-width:30em}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 30px;margin:40px 0 44px}.feat article{display:flex;flex-direction:column}.feat .shot{aspect-ratio:1/.72}.feat small{margin-top:18px;font-size:16px;font-weight:600;color:var(--soft)}.feat h3{margin:2px 0 8px}.feat p{flex:1}.feat article>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;align-self:flex-start}
+.trio{display:flex;justify-content:center;gap:4%}.shot .trio .ph{position:static;width:29%;border-width:4px}.trio .ph:nth-child(2){margin-top:7%}
+@media(max-width:980px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.feat{grid-template-columns:minmax(0,1fr);gap:40px}}
