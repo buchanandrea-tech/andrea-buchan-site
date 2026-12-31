@@ -141,14 +141,14 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border-radius
 footer{background:var(--ink);color:#fff;padding:32px max(5vw,18px)}
 @media(max-width:600px){label,.t{grid-column:1/-1}}
 </style>
-<section class="band" id="start"><div class="in"><h2>What do you want to make?</h2><p class="lead">Tell me the idea. I read every one and reply by email. No call needed. Just have a question? Email me at <a href="mailto:buchanandrea@gmail.com">buchanandrea@gmail.com</a>.</p>
+<section class="band" id="start"><div class="in"><h2>What do you want to make?</h2><p class="lead">Tell me the idea. I read every one and reply by email. No call needed. Just have a question? Email me at <a href="mailto:buchanlabs@gmail.com">buchanlabs@gmail.com</a>.</p>
 <form id="f"><label>Your name<input id="name" required autocomplete="name" maxlength="100"></label><label>Your email<input id="email" type="email" required autocomplete="email"></label>
 <label class="w">What are you thinking of?<select id="kind"><option>Quiz or small tool</option><option>Website</option><option>Your own app</option><option>Not sure yet</option></select></label>
 <label class="w">Your idea, and who it's for<textarea id="idea" required maxlength="4000"></textarea></label>
 <label>Your currency<select id="cur"></select></label><label>Budget (if you know it)<input id="budget"></label>
 <label>When would you like it live?<input id="when"></label><label>How would you like to pay?<select id="pay2"><option>Deposit, then balance</option><option>Split into payments</option><option>Monthly financing</option><option>Not sure yet</option></select></label><input id="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <div class="w"><button class="btn" id="go">Send my idea</button><p style="margin-top:12px;font-size:15px">Your answers are emailed to me through FormSubmit, which keeps a copy for 30 days.</p></div></form>
-<div id="out" hidden role="status"><h3 id="oh"></h3><p id="ot" style="margin:10px 0 18px"></p><div id="back" hidden><pre id="msg"></pre><div class="acts"><a class="btn" id="mail">Open in email</a><button class="btn alt" id="copy" type="button">Copy the text</button></div><p style="margin-top:14px">Send to buchanandrea@gmail.com</p></div></div></div></section>
+<div id="out" hidden role="status"><h3 id="oh"></h3><p id="ot" style="margin:10px 0 18px"></p><div id="back" hidden><pre id="msg"></pre><div class="acts"><a class="btn" id="mail">Open in email</a><button class="btn alt" id="copy" type="button">Copy the text</button></div><p style="margin-top:14px">Send to buchanlabs@gmail.com</p></div></div></div></section>
 <section class="band only-work" id="next-step" style="background:var(--sun)"><div class="in"><h2>Want something like this?</h2><p class="lead">Tell me your idea and I'll write back with what I'd build and what it costs.</p><div class="acts" style="margin-top:28px"><a class="btn" href="/#start">Tell me your idea</a><a class="btn alt" href="/#build">See packages</a></div></div></section>
 <footer><div class="in">Buchan Labs, founded by Andrea Buchan. Ontario, Canada. Also the founder of <a href="https://www.trueskypsychology.com/">True Sky Psychology</a>.</div></footer>
 
@@ -184,7 +184,7 @@ const cs={CAD:['Canadian dollar','CA$'],USD:['US dollar','US$'],GBP:['British po
 $('cur').innerHTML=Object.entries(cs).map(([k,v])=>`<option value="${k}">${k}, ${v[0]}</option>`).join('');
 const r=(navigator.language.split('-')[1]||'').toUpperCase(),g={US:'USD',GB:'GBP',AU:'AUD',NZ:'NZD',CH:'CHF',IN:'INR',MX:'MXN',ZA:'ZAR',IE:'EUR',FR:'EUR',DE:'EUR',ES:'EUR',IT:'EUR',NL:'EUR'}[r];if(g)$('cur').value=g;
 document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>$('kind').value=a.dataset.k));
-const to='buchanandrea@gmail.com';
+const to='buchanlabs@gmail.com';
 $('f').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value.trim();$('go').disabled=true;$('go').textContent='Sending...';
 const d={Name:v('name'),email:v('email'),Package:v('kind'),Idea:v('idea'),Currency:v('cur'),Budget:v('budget')||'Not sure yet',Timing:v('when')||'Flexible',Payment:v('pay2')};let ok=false;
 try{const q=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New project idea: '+d.Package+' from '+d.Name,_template:'table',_honey:v('honey')})});const j=await q.json();ok=q.ok&&String(j.success)==='true'}catch{}
